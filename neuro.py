@@ -25,7 +25,7 @@ drawing_enabled = False
 blink_detected = False
 blink_start_time = 0
 erase_mode=False
-exit_by_hand=False
+
 color = (0, 255, 0)  # Green default
 data = []
 
@@ -43,19 +43,6 @@ LEFT_EYE = [33, 160, 158, 133, 153, 144]
 cv2.namedWindow("Neuro AirDraw", cv2.WINDOW_NORMAL)
 cv2.setWindowProperty("Neuro AirDraw", cv2.WND_PROP_FULLSCREEN, cv2.WINDOW_FULLSCREEN)
 
-def is_open_palm(hand_landmarks):
-    fingers = []
-
-    # Tip IDs: thumb(4), index(8), middle(12), ring(16), pinky(20)
-    tips = [4, 8, 12, 16, 20]
-
-    for tip in tips:
-        if hand_landmarks.landmark[tip].y < hand_landmarks.landmark[tip - 2].y:
-            fingers.append(1)
-        else:
-            fingers.append(0)
-
-    return sum(fingers) == 5
 
 def is_two_finger(hand_landmarks):
     fingers = []
@@ -93,9 +80,6 @@ while True:
             else:
                 erase_mode = False
 
-    # ✋ OPEN PALM → EXIT
-            if is_open_palm(handLms):
-                exit_by_hand = True
 
             if drawing_enabled:
                 if erase_mode:
@@ -145,8 +129,7 @@ while True:
         nose = landmarks[1]
         if 0.3 < nose.x < 0.7:
             focus = "Focused"
-    if exit_by_hand:
-        break
+
     # ---------------- UI ----------------
     cv2.putText(frame, f"Drawing: {drawing_enabled}", (10,30),
             cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0,255,0), 2)
@@ -165,7 +148,7 @@ while True:
             cv2.FONT_HERSHEY_SIMPLEX, 0.5,
             (0,0,255) if erase_mode else (255,255,255), 2)
 
-    cv2.putText(frame, "Two Fingers: Erase | Palm: Exit", (10,150),
+    cv2.putText(frame, "Two Fingers: Erase",(10,150),
             cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255,255,255), 2)
     
     frame = cv2.resize(frame, (640, 480))
