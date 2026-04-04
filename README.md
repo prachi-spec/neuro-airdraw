@@ -30,6 +30,6 @@ This project simulates principles of Brain-Computer Interfaces (BCI) by combinin
 - Streamlit (for dashboard)
 
 ## How to Run
-
-```bash
+```bash 
+pip install -r requirements.txt
 python neuro.py
